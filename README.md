@@ -4,7 +4,7 @@
 
 یک پنل مدیریت فارسی، راست‌چین و شیشه‌ای (Glassmorphism) برای [PasarGuard](https://github.com/PasarGuard/panel) — سبک، سریع و بدون هیچ وابستگی خارجی: فرانت‌اند JavaScript خالص و بک‌اند Python خالص (فقط کتابخانه استاندارد).
 
-![داشبورد](docs/screenshots/dashboard.png)
+![داشبورد](docs/screenshots/dashboard.svg)
 
 ## امکانات
 
@@ -19,8 +19,8 @@
 - **PWA** — قابل نصب مثل اپ روی گوشی و کامپیوتر
 - جستجوی سریع با **Ctrl+K**، ساعت و تاریخ شمسی زنده
 
-![مدیریت ادمین‌ها](docs/screenshots/admins.png)
-![تنظیمات پیشرفته](docs/screenshots/settings.png)
+![مدیریت ادمین‌ها](docs/screenshots/admins.svg)
+![تنظیمات پیشرفته](docs/screenshots/settings.svg)
 
 ## پیش‌نیازها
 
