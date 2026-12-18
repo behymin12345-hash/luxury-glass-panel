@@ -1,0 +1,6 @@
+*.db
+*.state
+logs/
+backups/
+__pycache__/
+.pg_api_key

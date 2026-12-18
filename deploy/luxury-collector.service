@@ -1,0 +1,14 @@
+[Unit]
+Description=Luxury Glass Admin destinations collector
+After=network.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/luxury-panel
+Environment=PANEL_DATA_DIR=/opt/luxury-panel
+ExecStart=/usr/bin/python3 /opt/luxury-panel/collector.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

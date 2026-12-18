@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت پاسارگارد</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8b5cf6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="view-login" class="center-wrap">
+  <div class="card login-card">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="logo">پنل مدیریت پاسارگارد</div>
+    <p class="muted center">Luxury Glass Admin</p>
+    <label>نام کاربری ادمین</label>
+    <input id="login-user" type="text" autocomplete="username" placeholder="admin">
+    <label>رمز عبور</label>
+    <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div id="login-error" class="error hidden"></div>
+    <button id="login-btn" class="btn primary block">ورود</button>
+    <p class="muted small center">ورود با همان یوزر و پس ادمین پنل پاسارگارد</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="view-app" class="hidden">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="brand-text"><span data-i18n="brand">پنل مدیریت پاسارگارد</span>
+        <div class="muted small">Luxury Glass Admin</div></span>
+      </div>
+      <div class="nav-label" data-i18n="main_menu">منوی اصلی</div>
+      <nav class="tabs">
+        <button data-tab="dashboard" class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span data-i18n="nav_dashboard">داشبورد</span></button>
+        <button data-tab="users" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 15.3c1.6.7 2.7 2.2 3 4.7"/></svg><span data-i18n="nav_users">کاربران</span></button>
+        <button data-tab="create" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5 1.5 0 2.9.4 4 1.2"/><path d="M18.5 15v6M15.5 18h6"/></svg><span data-i18n="nav_create">ساخت کاربر</span></button>
+        <button data-tab="admins" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="nav_admins">ادمین‌ها</span></button>
+        <button data-tab="destinations" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span data-i18n="nav_destinations">مقصدها</span></button>
+        <button data-tab="restrictions" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg><span data-i18n="nav_restrictions">محدودیت‌ها</span></button>
+              <button data-tab="server" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span data-i18n="nav_server">سرور و نودها</span></button>
+        <button data-tab="settings" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg><span data-i18n="nav_settings">تنظیمات</span></button>
+      </nav>
+      <div class="side-card">
+        <div class="side-card-title" data-i18n="server_status">وضعیت سرور</div>
+        <div class="side-card-text"><span data-i18n="online_now">کاربران آنلاین الان:</span> <b id="side-online">—</b></div>
+        <button class="btn side-card-btn" data-goto="users"><span data-i18n="view_users">مشاهده کاربران</span></button>
+      </div>
+      <div class="side-foot">
+        <span id="admin-name" class="muted"></span>
+        <button id="logout-btn" class="btn ghost">خروج</button>
+      </div>
+    </aside>
+    <div class="main-col">
+      <header class="topbar">
+        <div class="top-title" id="page-title">داشبورد</div>
+        <div class="top-actions">
+          <span class="live-dot" title="آمار لحظه‌ای"></span><span class="kbd-hint" title="جستجوی سریع">Ctrl+K</span>
+          <span class="plan-pill">✦ Luxury Glass</span>
+          <div class="clock-box"><div class="clock-time" id="clock-time">--:--</div><div class="clock-date" id="clock-date"></div></div>
+        </div>
+      </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tabpage">
+      <div id="sys-error" class="error hidden"></div>
+      <div class="grid stats" id="stat-cards"></div>
+      <div class="grid charts">
+        <div class="card chart-card">
+          <h3 data-i18n="chart_activity">فعالیت کاربران</h3>
+          <div id="chart-bars" class="chart-box"></div>
+        </div>
+        <div class="card chart-card">
+          <h3 data-i18n="chart_dist">توزیع وضعیت کاربران</h3>
+          <div id="chart-donut" class="chart-box"></div>
+        </div>
+        <div class="card chart-card">
+          <h3 data-i18n="chart_resources">منابع سرور</h3>
+          <div id="chart-gauges" class="chart-box"></div>
+        </div>
+      </div>
+      <div class="card chart-card" id="chart-growth-card" style="margin-bottom:14px">
+        <h3 data-i18n="chart_growth">رشد کاربران — ثبت‌نام ۱۴ روز اخیر</h3>
+        <div id="chart-growth" class="chart-box"></div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="chart_resources">منابع سرور</h3>
+          <div id="resources"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="traffic">ترافیک کل</h3>
+          <div id="traffic"></div>
+        </div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="nodes">نودها</h3>
+          <div id="nodes-list" class="list"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="inbounds">اینباندها</h3>
+          <div id="inbounds-list" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Users -->
+    <section id="tab-users" class="tabpage hidden">
+      <div class="card">
+        <div class="toolbar">
+          <input id="search-input" type="text" placeholder="جستجوی نام کاربری...">
+          <select id="status-filter">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="active">فعال</option>
+            <option value="disabled">غیرفعال</option>
+            <option value="expired">منقضی</option>
+            <option value="limited">محدود</option>
+            <option value="on_hold">در انتظار</option>
+          </select>
+          <button id="search-btn" class="btn primary">جستجو</button>
+          <button id="export-csv" class="btn">خروجی Excel</button>
+        </div>
+        <div id="users-error" class="error hidden"></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr>
+              <th>کاربر</th><th>وضعیت</th><th>مصرف / سقف</th><th>انقضا</th><th>آنلاین</th><th></th>
+            </tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prev-page" class="btn">قبلی</button>
+          <span id="page-info" class="muted"></span>
+          <button id="next-page" class="btn">بعدی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create user -->
+    <section id="tab-create" class="tabpage hidden">
+      <div class="card form-card">
+        <h3>ساخت کاربر جدید</h3>
+        <label>نام کاربری *</label>
+        <input id="cu-username" type="text" placeholder="username" dir="ltr">
+        <label>سقف حجم (گیگابایت) — خالی = نامحدود</label>
+        <input id="cu-limit" type="number" min="0" step="0.1" placeholder="مثلاً 30">
+        <label>مدت اعتبار (روز) — خالی = بدون انقضا</label>
+        <input id="cu-expire" type="number" min="0" step="1" placeholder="مثلاً 30">
+        <label>حد دستگاه (HWID) — خالی = نامحدود</label>
+        <input id="cu-hwid" type="number" min="0" step="1" placeholder="مثلاً 2">
+        <label>گروه / اینباند</label>
+        <div id="cu-groups" class="checklist"></div>
+        <label>یادداشت</label>
+        <input id="cu-note" type="text" placeholder="اختیاری">
+        <div id="create-error" class="error hidden"></div>
+        <div id="create-ok" class="ok hidden"></div>
+        <button id="create-btn" class="btn primary block"><span data-i18n="nav_create">ساخت کاربر</span></button>
+      </div>
+    </section>
+
+    <!-- Admins -->
+    <section id="tab-admins" class="tabpage hidden">
+      <div class="card">
+        <h3>ساخت ادمین جدید</h3>
+        <div class="toolbar" style="flex-wrap:wrap">
+          <input id="na-username" type="text" placeholder="نام کاربری ادمین" style="max-width:190px">
+          <input id="na-password" type="text" placeholder="رمز عبور (حرف+عدد+علامت)" style="max-width:220px">
+          <select id="na-role" style="max-width:210px"></select>
+          <input id="na-limit" type="number" min="0" step="any" placeholder="سقف حجم (GB، خالی=نامحدود)" style="max-width:210px">
+          <input id="na-coeff" type="number" min="0.01" max="100" step="0.1" placeholder="ضریب مصرف (مثلاً ۲)" style="max-width:170px">
+          <button id="na-create" class="btn primary">ساخت ادمین</button>
+        </div>
+        <p class="muted small">ضریب روی ادمین یعنی هر کاربری که این ادمین بسازد، مصرفش با همان ضریب کم می‌شود (مگر برای آن کاربر ضریب جدا گذاشته باشی).</p>
+        <div id="admins-error" class="error hidden"></div>
+      </div>
+      <div class="card">
+        <h3>ادمین‌ها و مصرفشان</h3>
+        <p class="muted small">مصرف هر ادمین = مجموع ترافیک کاربرهایی که ساخته است. سقف حجم و ضریب هر ادمین را همین‌جا تغییر بده.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr>
+              <th>ادمین</th><th>نقش</th><th>کاربران</th><th>مصرف</th><th>سقف حجم (GB)</th><th>ضریب مصرف</th><th>وضعیت</th><th>عملیات</th>
+            </tr></thead>
+            <tbody id="admins-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="tab-destinations" class="tabpage hidden">
+      <div class="card">
+        <h3>مقصدهای ترافیک</h3>
+        <p class="muted small">فقط دامنه (یا آی‌پی) مقصد دیده می‌شود، نه آدرس کامل صفحه؛ برای HTTPS مسیر و محتوای صفحه قابل مشاهده نیست. فقط ترافیکی که از نود main (همین سرور) می‌گذرد ثبت می‌شود؛ ترافیک نودهای دیگر اینجا دیده نمی‌شود.</p>
+        <div class="toolbar">
+          <select id="dest-user-filter"><option value="">همه کاربران</option></select>
+          <button id="dest-refresh" class="btn primary">به‌روزرسانی</button>
+        </div>
+        <div id="dest-error" class="error hidden"></div>
+        <h4>پربازدیدترین مقصدها</h4>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>مقصد</th><th>کاربر</th><th>تعداد اتصال</th><th>آخرین اتصال</th></tr></thead>
+            <tbody id="dest-top-body"></tbody>
+          </table>
+        </div>
+        <h4>آخرین اتصال‌ها</h4>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>زمان</th><th>کاربر</th><th>مقصد</th><th>پروتکل</th><th>وضعیت</th></tr></thead>
+            <tbody id="dest-recent-body"></tbody>
+          </table>
+        </div>
+        <p class="muted small">وقتی این تب باز است، هر ۳۰ ثانیه خودکار به‌روز می‌شود.</p>
+      </div>
+    </section>
+
+
+    <!-- Restrictions -->
+    <section id="tab-restrictions" class="tabpage hidden">
+      <div class="card">
+        <h3>محدودیت و مسیریابی کاربران</h3>
+        <p class="muted small">محدودیت سایت (لیست مجاز / مسدود) و دور زدن (WARP یا خروجی خاص) روی همه نودها اعمال می‌شود. WARP فقط روی نودهای main و Germany-KS هست؛ روی بقیه نودها قانون WARP نادیده گرفته می‌شود. برای تنظیم محدودیت یک کاربر، از صفحه جزئیات همان کاربر استفاده کن.</p>
+        <div id="restr-error" class="error hidden"></div>
+        <div id="restr-status" class="muted small"></div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>کاربر</th><th>حالت</th><th>سایت‌ها / خروجی</th><th>اعمال روی نودها</th><th>وضعیت</th><th>آخرین تغییر</th><th></th></tr></thead>
+            <tbody id="restr-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- PasarGuard sections -->
+    <section id="tab-server" class="tabpage hidden">
+      <div id="server-error" class="error hidden"></div>
+      <div class="card">
+        <h3>نودها</h3>
+        <div class="table-wrap"><table class="tbl">
+          <thead><tr><th>نام</th><th>آدرس</th><th>وضعیت</th><th>ضریب نود</th><th>نسخه Xray</th><th>آپلینک</th><th>دانلینک</th></tr></thead>
+          <tbody id="nodes-body"></tbody>
+        </table></div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3>گروه‌ها</h3>
+          <div id="groups-list" class="chips"></div>
+        </div>
+        <div class="card">
+          <h3>اینباندها</h3>
+          <div id="inbounds-list" class="chips"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>نقش‌های ادمین</h3>
+        <div id="roles-list" class="chips"></div>
+      </div>
+      <div class="card">
+        <h3>هاست‌ها <span class="muted small" id="hosts-count"></span></h3>
+        <div class="table-wrap" style="max-height:420px;overflow:auto"><table class="tbl">
+          <thead><tr><th>نام (Remark)</th><th>آدرس</th><th>پورت</th><th>اینباند</th><th>SNI</th></tr></thead>
+          <tbody id="hosts-body"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="tab-settings" class="tabpage hidden">
+      <div class="set-actions">
+        <button id="set-save" class="btn primary">ذخیره تنظیمات</button>
+        <button id="set-cancel" class="btn">لغو تغییرات</button>
+        <button id="set-reset" class="btn danger">بازنشانی به پیش‌فرض</button>
+        <label style="display:flex;align-items:center;gap:8px;margin:0">ذخیره خودکار <label class="switch"><input type="checkbox" data-set="autosave"><span class="track"></span></label></label>
+      </div>
+      <p class="muted small">تغییرات همان لحظه روی کل پنل اعمال می‌شوند (پیش‌نمایش زنده). با «ذخیره» روی سرور و حساب خودت ذخیره می‌شود و بعد از رفرش و ورود مجدد می‌ماند.</p>
+      <div class="settings-grid">
+      <div class="card"><h3>ظاهر و قالب</h3><div class="set-row"><div><div class="set-label">حالت نمایش</div><div class="set-hint">تاریک، روشن یا هماهنگ با سیستم</div></div><div class="seg"><button data-seg="mode" data-val="dark">تاریک</button><button data-seg="mode" data-val="light">روشن</button><button data-seg="mode" data-val="system">سیستم</button></div></div><div class="set-row"><div><div class="set-label">زبان پنل</div><div class="set-hint">فارسی راست‌چین / English LTR</div></div><div class="seg"><button data-seg="lang" data-val="fa">فارسی</button><button data-seg="lang" data-val="en">English</button></div></div></div>
+      <div class="card"><h3>رنگ‌بندی</h3><div class="set-row"><div><div class="set-label">رنگ اصلی</div><div class="set-hint">رنگ‌های آماده لوکس</div></div><div class="swatches"><span class="swatch" data-accent="#8b5cf6" style="background:#8b5cf6" title="بنفش نئونی"></span><span class="swatch" data-accent="#2563eb" style="background:#2563eb" title="آبی سلطنتی"></span><span class="swatch" data-accent="#14b8a6" style="background:#14b8a6" title="فیروزه‌ای"></span><span class="swatch" data-accent="#10b981" style="background:#10b981" title="سبز زمردی"></span><span class="swatch" data-accent="#ef4444" style="background:#ef4444" title="قرمز"></span><span class="swatch" data-accent="#f97316" style="background:#f97316" title="نارنجی"></span><span class="swatch" data-accent="#ec4899" style="background:#ec4899" title="صورتی"></span><span class="swatch" data-accent="#d4af37" style="background:#d4af37" title="طلایی"></span></div></div><div class="set-row"><div><div class="set-label">رنگ دلخواه اصلی</div></div><input type="color" data-set="accent"></div><div class="set-row"><div><div class="set-label">رنگ مکمل (طلایی)</div></div><input type="color" data-set="gold"></div><div class="set-row"><div><div class="set-label">شفافیت کارت‌ها</div></div><input type="range" min="0" max="30" step="1" data-set="cardAlpha"></div></div>
+      <div class="card"><h3>فونت و تایپوگرافی</h3><div class="set-row"><div><div class="set-label">فونت</div></div><select data-set="font" style="width:170px">
+          <option value="Vazirmatn">Vazirmatn</option><option value="Shabnam">Shabnam</option>
+          <option value="Sahel">Sahel</option><option value="Inter">Inter</option>
+          <option value="Roboto">Roboto</option><option value="Poppins">Poppins</option></select></div><div class="set-row"><div><div class="set-label">اندازه فونت</div></div><input type="range" min="12" max="17" step="0.5" data-set="fontSize"></div><div class="set-row"><div><div class="set-label">فاصله خطوط</div></div><input type="range" min="1.4" max="2.2" step="0.1" data-set="lineHeight"></div></div>
+      <div class="card"><h3>سایدبار و هدر</h3><div class="set-row"><div><div class="set-label">سایدبار جمع‌شده</div><div class="set-hint">فقط آیکون‌ها</div></div><label class="switch"><input type="checkbox" data-set="sidebarCollapsed"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">عرض سایدبار</div></div><input type="range" min="200" max="300" step="2" data-set="sidebarW"></div><div class="set-row"><div><div class="set-label">نمایش ساعت و تاریخ</div></div><label class="switch"><input type="checkbox" data-set="showClock"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">هدر چسبان</div><div class="set-hint">هنگام اسکرول ثابت بماند</div></div><label class="switch"><input type="checkbox" data-set="stickyHeader"><span class="track"></span></label></div></div>
+      <div class="card"><h3>انیمیشن و افکت‌ها</h3><div class="set-row"><div><div class="set-label">انیمیشن‌ها</div><div class="set-hint">ورود کارت‌ها و تغییر صفحات</div></div><label class="switch"><input type="checkbox" data-set="animations"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">افکت شیشه‌ای (Blur)</div></div><label class="switch"><input type="checkbox" data-set="blur"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">نور و Glow</div></div><label class="switch"><input type="checkbox" data-set="glow"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">کاهش حرکت</div><div class="set-hint">برای تجربه کم‌تحرک‌تر</div></div><label class="switch"><input type="checkbox" data-set="reduceMotion"><span class="track"></span></label></div></div>
+      <div class="card"><h3>داشبورد</h3><div class="set-row"><div><div class="set-label">نمایش کارت‌های آماری</div></div><label class="switch"><input type="checkbox" data-set="showStats"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">نمایش نمودارها</div></div><label class="switch"><input type="checkbox" data-set="showCharts"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">گردی گوشه کارت‌ها</div></div><input type="range" min="6" max="26" step="1" data-set="radius"></div></div>
+      <div class="card"><h3>تاریخ و ساعت</h3><div class="set-row"><div><div class="set-label">تقویم</div></div><div class="seg"><button data-seg="calendar" data-val="fa">شمسی</button><button data-seg="calendar" data-val="greg">میلادی</button></div></div><div class="set-row"><div><div class="set-label">ساعت ۱۲ ساعته</div></div><label class="switch"><input type="checkbox" data-set="hour12"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">اعداد فارسی</div><div class="set-hint">در ساعت و تاریخ</div></div><label class="switch"><input type="checkbox" data-set="faDigits"><span class="track"></span></label></div></div>
+      <div class="card"><h3>اعلان‌ها</h3><div class="set-row"><div><div class="set-label">پیام‌های اعلان (Toast)</div></div><label class="switch"><input type="checkbox" data-set="toasts"><span class="track"></span></label></div><div class="set-row"><div><div class="set-label">مدت نمایش پیام</div><div class="set-hint">ثانیه</div></div><input type="range" min="2" max="8" step="1" data-set="toastSecs"></div></div>
+      <div class="card"><h3>امنیت و حساب</h3><div class="set-row"><div><div class="set-label">مدیر واردشده</div></div><b id="set-admin-name">—</b></div><div class="set-row"><div><div class="set-label">آخرین ورود</div></div><span id="set-last-login" class="muted">—</span></div><div class="set-row"><div><div class="set-label">تغییر رمز عبور</div><div class="set-hint">از پنل اصلی پاسارگارد انجام می‌شود</div></div><a class="btn" href="#" target="_blank" rel="noopener">پنل پاسارگارد</a></div><div class="set-row"><div><div class="set-label">خروج امن</div></div><button id="set-logout" class="btn danger">خروج از حساب</button></div></div>
+      </div>
+    </section>
+
+    <!-- User detail -->
+    <section id="tab-userdetail" class="tabpage hidden">
+      <button id="back-users" class="btn ghost">← بازگشت به لیست کاربران</button>
+      <div id="detail-error" class="error hidden"></div>
+      <div id="detail-body"></div>
+    </section>
+  </main>
+    </div>
+  </div>
+</div>
+
+<div id="search-overlay" class="search-overlay hidden">
+  <div class="search-box">
+    <input id="quick-search" type="text" placeholder="جستجوی سریع کاربر... (Enter برای رفتن به لیست)">
+    <p class="muted small" style="margin:10px 2px 0">با Esc بسته می‌شود.</p>
+  </div>
+</div>
+<div id="toast-wrap" class="toast-wrap"></div>
+<script src="app.js"></script>
+</body>
+</html>
